@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoML Vision - AI Powered Data Studio</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="container">
+        <header>
+            <h1>AutoML Vision</h1>
+            <p>Upload your dataset and let AI handle the rest.</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section id="upload-section" class="glass-card">
+            <h2>1. Data Acquisition</h2>
+            <div class="upload-box" id="drop-zone">
+                <input type="file" id="csv-upload" accept=".csv" hidden>
+                <div class="upload-placeholder">
+                    <span class="plus-icon">+</span>
+                    <p>Click or drag CSV file here</p>
+                </div>
+            </div>
+            <div id="file-info" class="hidden">
+                <p>Selected File: <span id="filename-display"></span></p>
+                <button id="upload-btn" class="btn primary">Start Processing</button>
+            </div>
+        </section>
+
+        <!-- EDA Section -->
+        <section id="eda-section" class="glass-card hidden">
+            <h2>2. Automated EDA Report</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <label>Dataset Shape</label>
+                    <span id="shape-val">-</span>
+                </div>
+                <div class="stat-item">
+                    <label>Total Features</label>
+                    <span id="columns-val">-</span>
+                </div>
+            </div>
+            
+            <div id="eda-tabs">
+                <button class="tab-btn active" data-tab="missing">Missing Values</button>
+                <button class="tab-btn" data-tab="summary">Summary Stats</button>
+                <button class="tab-btn" data-tab="heatmap">Correlation</button>
+            </div>
+
+            <div class="tab-content" id="missing">
+                <div id="missing-table-container"></div>
+            </div>
+            <div class="tab-content hidden" id="summary">
+                <div id="summary-table-container"></div>
+            </div>
+            <div class="tab-content hidden" id="heatmap">
+                <img id="corr-heatmap" src="" alt="Correlation Heatmap">
+            </div>
+        </section>
+
+        <!-- Training Section -->
+        <section id="train-section" class="glass-card hidden">
+            <h2>3. Model Training</h2>
+            <div class="train-controls">
+                <div class="control-group">
+                    <label>Target Column</label>
+                    <select id="target-col-select"></select>
+                </div>
+                <div class="control-group">
+                    <label>Problem Type</label>
+                    <select id="problem-type-select">
+                        <option value="Classification">Classification</option>
+                        <option value="Regression">Regression</option>
+                        <option value="Clustering">Clustering</option>
+                    </select>
+                </div>
+                <div class="control-group">
+                    <label>Algorithm</label>
+                    <select id="model-select">
+                        <!-- Options populated via JS -->
+                    </select>
+                </div>
+            </div>
+            <button id="train-btn" class="btn secondary">Train Model</button>
+
+            <!-- Results -->
+            <div id="results-area" class="hidden">
+                <h3>Training Results</h3>
+                <div class="metrics-display" id="metrics-output"></div>
+                <div id="feature-importance-container" class="hidden">
+                    <h4>Top Feature Importance</h4>
+                    <img id="feat-imp-img" src="" alt="Feature Importance">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
